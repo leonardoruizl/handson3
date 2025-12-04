@@ -3,26 +3,29 @@ import java.util.Arrays;
 import java.util.List;
 
 public class CalculadoraClases {
-
-    public static List<ClaseFrecuencia> calcular(int[] datos) {
+    public static List<ClaseFrecuencia> calcular(double[] datos) {
         int n = datos.length;
-        if (n < 30) {
-            throw new IllegalArgumentException("Se requieren 30 o más datos para agrupar en clases.");
+        if (n < 1) {
+            throw new IllegalArgumentException("Se requieren datos no vacíos.");
         }
 
-        int min = Arrays.stream(datos).min().getAsInt();
-        int max = Arrays.stream(datos).max().getAsInt();
+        double min = Arrays.stream(datos).min().getAsDouble();
+        double max = Arrays.stream(datos).max().getAsDouble();
 
         // Regla de Sturges para número de clases
         double kDouble = 1 + 3.322 * Math.log10(n);
         int k = (int) Math.ceil(kDouble);
 
         double rango = max - min;
-        double ancho = Math.ceil(rango / k);
-        if (ancho <= 0) ancho = 1;
+        double ancho = rango / k;
+        if (ancho <= 0) ancho = 1.0;
+
+        // Ajustar ancho a 2 decimales para presentación
+        ancho = Math.round(ancho * 100.0) / 100.0;
+        if (ancho == 0.0) ancho = 0.01;
 
         int[] frecuencias = new int[k];
-        for (int v : datos) {
+        for (double v : datos) {
             int idx = (int) ((v - min) / ancho);
             if (idx < 0) idx = 0;
             if (idx >= k) idx = k - 1;
@@ -35,7 +38,7 @@ public class CalculadoraClases {
 
         for (int i = 0; i < k; i++) {
             double limInf = min + i * ancho;
-            double limSup = (i == k - 1) ? max : limInf + ancho;
+            double limSup = limInf + ancho;
             // Asegurar que el último límite superior cubra el máximo real
             if (i == k - 1) limSup = Math.max(limSup, max);
 
