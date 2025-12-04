@@ -11,21 +11,21 @@ public class ImprimirTabla {
         double sumaPorcentaje = 0.0;
 
         for (FilaFrecuencia fila : tabla) {
-            sumaFR += fila.fr;
-            sumaPorcentaje += fila.porcentaje;
+            sumaFR += fila.fr();
+            sumaPorcentaje += fila.porcentaje();
 
             System.out.printf(
-                    "%-10s %8d %12.2f %9.0f%%%n",
-                    fila.mt,
-                    fila.f,
-                    fila.fr,
-                    fila.porcentaje
+                    "%-10s %8d %12.4f %9.2f%%%n",
+                    fila.nombre(),
+                    fila.frecuencia(),
+                    fila.fr(),
+                    fila.porcentaje()
             );
         }
 
         System.out.println("----------------------------------------------------------");
         System.out.printf(
-                "%-10s %8d %12.2f %9.0f%%%n",
+                "%-10s %8d %12.4f %9.2f%%%n",
                 "TOTAL",
                 totalDatos,
                 sumaFR,

@@ -1,12 +1,22 @@
-public class CategoriaMT {
+public enum CategoriaMT {
+    CARRO(1, "CARRO"),
+    AVION(2, "AVION"),
+    TREN(3, "TREN"),
+    BARCO(4, "BARCO"),
+    OTRO(-1, "OTRO");
 
-    public static String getNombre(int valor) {
-        switch (valor) {
-            case 1:  return "CARRO";
-            case 2:  return "AVION";
-            case 3:  return "TREN";
-            case 4:  return "BARCO";
-            default: return "OTRO";  // por si aparece algún número no esperado
+    private final int codigo;
+    private final String nombre;
+
+    CategoriaMT(int codigo, String nombre) {
+        this.codigo = codigo;
+        this.nombre = nombre;
+    }
+
+    public static String fromCodigo(int codigo) {
+        for (CategoriaMT c : values()) {
+            if (c.codigo == codigo) return c.nombre;
         }
+        return OTRO.nombre;
     }
 }
